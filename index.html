@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2-C1 Passive Voice Practice</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        p.instruction { font-style: italic; color: #666; margin-bottom: 20px; }
+        .item { margin-bottom: 20px; padding: 15px; border-bottom: 1px solid #eee; }
+        .item:last-child { border-bottom: none; }
+        input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 150px; font-size: 16px; }
+        .correct { background-color: #d4edda; border-color: #c3e6cb; }
+        .incorrect { background-color: #f8d7da; border-color: #f5c6cb; }
+        .controls { text-align: center; margin-top: 30px; }
+        button { padding: 10px 25px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; margin: 0 10px; transition: background 0.3s; }
+        .btn-check { background-color: #27ae60; color: white; }
+        .btn-check:hover { background-color: #219150; }
+        .btn-restart { background-color: #3498db; color: white; }
+        .btn-restart:hover { background-color: #2980b9; }
+        #result { margin-top: 20px; font-weight: bold; text-align: center; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Passive Voice Mastery (B2-C1)</h1>
+    <p class="instruction">Fill in the missing word to complete the passive construction. Use the word in brackets as a guide. Use British English spelling.</p>
+    
+    <div id="quiz-container"></div>
+
+    <div class="controls">
+        <button class="btn-check" onclick="checkAnswers()">Check Answers</button>
+        <button class="btn-restart" onclick="initQuiz()">Restart</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    const itemPool = [
+        { s: "The new legislation is expected to ______ (implement) by the end of the year.", a: "be" },
+        { s: "It is ______ (allege) that the minister accepted bribes.", a: "alleged" },
+        { s: "The suspect is thought to ______ (flee) the country before the warrant was issued.", a: "have" },
+        { s: "I don't like ______ (tell) what to do in my own house.", a: "being" },
+        { s: "The old theatre is currently ______ (refurbish) to its former glory.", a: "being" },
+        { s: "The documents must ______ (sign) by all parties before Friday.", a: "be" },
+        { s: "He was seen ______ (enter) the building shortly after midnight.", a: "entering" },
+        { s: "The results will ______ (announce) as soon as they are verified.", a: "be" },
+        { s: "The project should have ______ (finish) weeks ago.", a: "been" },
+        { s: "I remember ______ (take) to the zoo when I was a small child.", a: "being" },
+        { s: "The car needs ______ (service) before we go on holiday.", a: "servicing" },
+        { s: "It has ______ (report) that the two companies are planning a merger.", a: "been" },
+        { s: "The bridge is ______ (consider) to be a masterpiece of engineering.", a: "considered" },
+        { s: "The missing files were ______ (discover) in the basement yesterday.", a: "discovered" },
+        { s: "The decision was ______ (base) on the latest market research.", a: "based" },
+        { s: "The city was ______ (hit) by a series of small earthquakes last night.", a: "hit" },
+        { s: "The prize was ______ (award) to a young scientist from Bristol.", a: "awarded" },
+        { s: "The flight had to ______ (cancel) due to heavy fog.", a: "be" },
+        { s: "The data is ______ (analyse) by our team of experts right now.", a: "being" },
+        { s: "The house was ______ (build) in the late nineteenth century.", a: "built" },
+        { s: "The suspect was ______ (arrest) shortly after the robbery.", a: "arrested" },
+        { s: "The meeting has ______ (postpone) until next Tuesday.", a: "been" },
+        { s: "The instructions were ______ (write) in three different languages.", a: "written" },
+        { s: "The cake was ______ (eat) before the party even started.", a: "eaten" },
+        { s: "The letter must have ______ (send) to the wrong address.", a: "been" },
+        { s: "The problem is ______ (deal) with by the technical department.", a: "being" },
+        { s: "The exhibition was ______ (organise) by the local council.", a: "organised" },
+        { s: "The trees were ______ (blow) down during the storm.", a: "blown" },
+        { s: "The secret was ______ (keep) for over fifty years.", a: "kept" },
+        { s: "The film was ______ (direct) by a famous French filmmaker.", a: "directed" },
+        { s: "The application form should ______ (complete) in black ink.", a: "be" },
+        { s: "The jewels were ______ (steal) from the museum last night.", a: "stolen" },
+        { s: "The road is ______ (close) for repairs until further notice.", a: "closed" },
+        { s: "The message was ______ (transmit) via a secure satellite link.", a: "transmitted" },
+        { s: "The patient is ______ (treat) for a rare tropical disease.", a: "being" },
+        { s: "The contract was ______ (terminate) with immediate effect.", a: "terminated" },
+        { s: "The winner will ______ (choose) by a panel of judges.", a: "be" },
+        { s: "The luggage was ______ (leave) unattended at the station.", a: "left" },
+        { s: "The mistake was ______ (notice) only after the book was printed.", a: "noticed" },
+        { s: "The village was ______ (cut) off by the heavy snowfall.", a: "cut" },
+        { s: "The proposal is ______ (study) by the committee at the moment.", a: "being" },
+        { s: "The money was ______ (withdraw) from the account without permission.", a: "withdrawn" },
+        { s: "The building was ______ (design) by a world-renowned architect.", a: "designed" },
+        { s: "The truth will eventually ______ (reveal) to the public.", a: "be" },
+        { s: "The package was ______ (deliver) to the wrong house.", a: "delivered" },
+        { s: "The protest was ______ (break) up by the police.", a: "broken" },
+        { s: "The software is ______ (update) automatically every week.", a: "updated" },
+        { s: "The song was ______ (compose) specifically for the wedding.", a: "composed" },
+        { s: "The fire was ______ (extinguish) before it could spread.", a: "extinguished" },
+        { s: "The results have ______ (publish) in a leading medical journal.", a: "been" },
+        { s: "The suspect was ______ (release) due to a lack of evidence.", a: "released" },
+        { s: "The garden has ______ (neglect) for many years.", a: "been" },
+        { s: "The speech was ______ (give) by the Prime Minister.", a: "given" },
+        { s: "The car was ______ (tow) away because it was parked illegally.", a: "towed" },
+        { s: "The window was ______ (smash) with a heavy brick.", a: "smashed" },
+        { s: "The invitation was ______ (accept) with great pleasure.", a: "accepted" },
+        { s: "The law was ______ (pass) by a narrow margin in Parliament.", a: "passed" },
+        { s: "The painting was ______ (value) at over five million pounds.", a: "valued" },
+        { s: "The child was ______ (name) after his grandfather.", a: "named" },
+        { s: "The event was ______ (cancel) at the last minute.", a: "cancelled" },
+        { s: "The room was ______ (fill) with the scent of fresh lilies.", a: "filled" },
+        { s: "The story was ______ (tell) from the perspective of a child.", a: "told" },
+        { s: "The bridge was ______ (destroy) during the war.", a: "destroyed" },
+        { s: "The evidence was ______ (present) to the jury this morning.", a: "presented" },
+        { s: "The system is ______ (test) to ensure it is secure.", a: "being" },
+        { s: "The goal was ______ (score) in the final minute of the match.", a: "scored" },
+        { s: "The wine was ______ (serve) at the perfect temperature.", a: "served" },
+        { s: "The mountain was ______ (climb) for the first time in 1953.", a: "climbed" },
+        { s: "The document was ______ (attach) to the email.", a: "attached" },
+        { s: "The phone was ______ (invent) by Alexander Graham Bell.", a: "invented" },
+        { s: "The city was ______ (found) by the Romans.", a: "founded" },
+        { s: "The light was ______ (switch) off before I left.", a: "switched" },
+        { s: "The cake was ______ (bake) in a traditional wood-fired oven.", a: "baked" },
+        { s: "The news was ______ (broadcast) live across the nation.", a: "broadcast" },
+        { s: "The shoes were ______ (make) by hand in Italy.", a: "made" },
+        { s: "The book was ______ (translate) into over forty languages.", a: "translated" },
+        { s: "The island was ______ (discover) by explorers in the 17th century.", a: "discovered" },
+        { s: "The meeting was ______ (hold) in the main conference room.", a: "held" },
+        { s: "The flowers were ______ (water) by the gardener this morning.", a: "watered" },
+        { s: "The project was ______ (manage) by a team of professionals.", a: "managed" }
+    ];
+
+    let currentItems = [];
+
+    function initQuiz() {
+        document.getElementById('result').innerHTML = '';
+        const shuffled = [...itemPool].sort(() => 0.5 - Math.random());
+        currentItems = shuffled.slice(0, 5);
+        
+        const container = document.getElementById('quiz-container');
+        container.innerHTML = '';
+        
+        currentItems.forEach((item, index) => {
+            const parts = item.s.split('______');
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.innerHTML = `
+                ${index + 1}. ${parts[0]} 
+                <input type="text" id="input-${index}" autocomplete="off"> 
+                ${parts[1]}
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function checkAnswers() {
+        let score = 0;
+        currentItems.forEach((item, index) => {
+            const input = document.getElementById(`input-${index}`);
+            const userAnswer = input.value.trim().toLowerCase();
+            if (userAnswer === item.a.toLowerCase()) {
+                input.className = 'correct';
+                score++;
+            } else {
+                input.className = 'incorrect';
+                input.value += ` (Correct: ${item.a})`;
+            }
+        });
+        document.getElementById('result').innerHTML = `You scored ${score} out of 5!`;
+    }
+
+    // Initial load
+    window.onload = initQuiz;
+</script>
+
+</body>
+</html>
